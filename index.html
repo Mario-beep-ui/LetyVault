@@ -10,10 +10,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css">
     <style>
         :root {
             --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-ia: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-code: 'Fira Code', 'Courier New', monospace;
             --header-height: 68px;
             --bottom-nav-height: 76px;
             --safe-area-bottom: env(safe-area-inset-bottom, 0px);
@@ -358,21 +362,173 @@
             to { opacity: 1; transform: translateY(0); }
         }
         .message--assistant {
-            align-self: flex-start; background: var(--bg-input);
-            border: 1px solid var(--border-light);
+            align-self: flex-start;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            width: 100%;
+            max-width: 100%;
+            padding: 0.5rem 1rem;
+            font-family: var(--font-ia);
+            font-size: 16px;
+            line-height: 1.7;
+            word-break: break-word;
         }
-        .message--assistant strong { font-weight: 700; color: var(--accent-primary); }
-        .message--assistant em { font-style: italic; color: var(--text-secondary); }
+        .message--assistant p {
+            font-size: 16px;
+            line-height: 1.75;
+            margin-bottom: 0.8rem;
+        }
+        .message--assistant h1 {
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin: 1.4rem 0 0.6rem;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+        }
+        .message--assistant h2 {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin: 1.2rem 0 0.5rem;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+        }
+        .message--assistant h3 {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin: 1rem 0 0.4rem;
+            color: var(--text-primary);
+        }
+        .message--assistant h4,
+        .message--assistant h5,
+        .message--assistant h6 {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.5;
+            margin: 0.8rem 0 0.3rem;
+            color: var(--text-primary);
+        }
+        .message--assistant ul,
+        .message--assistant ol {
+            font-size: 16px;
+            line-height: 1.75;
+            padding-left: 2.2rem;
+            margin-bottom: 0.8rem;
+        }
+        .message--assistant li {
+            margin-bottom: 0.35rem;
+        }
+        .message--assistant strong {
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .message--assistant em {
+            font-style: italic;
+            color: var(--text-secondary);
+        }
         .message--assistant code {
-            background: rgba(0,0,0,0.1); padding: 2px 6px; border-radius: 4px;
-            font-family: monospace; font-size: 0.85em;
+            font-family: var(--font-code);
+            font-size: 14px;
+            background: var(--accent-soft);
+            color: var(--accent-primary);
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
         }
-        .message--assistant ul, .message--assistant ol {
-            margin: 8px 0; padding-left: 20px;
+        .message--assistant pre {
+            background: var(--bg-input);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            overflow-x: auto;
+            margin: 1.2rem 0;
+            font-family: var(--font-code);
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-light) transparent;
         }
-        .message--assistant li { margin-bottom: 4px; }
-        .message--assistant p { margin-bottom: 8px; }
-        .message--assistant p:last-child { margin-bottom: 0; }
+        .message--assistant pre::-webkit-scrollbar {
+            height: 8px;
+        }
+        .message--assistant pre::-webkit-scrollbar-thumb {
+            background-color: var(--border-light);
+            border-radius: 4px;
+        }
+        .message--assistant pre::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .message--assistant blockquote {
+            border-left: 4px solid var(--accent-primary);
+            padding-left: 1.2rem;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+        .message--assistant a {
+            color: var(--accent-primary);
+            text-decoration: underline;
+        }
+        .message--assistant .chat-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: visible;
+            margin: 1.5rem 0;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            background: transparent;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-light) transparent;
+        }
+        .message--assistant .chat-table-wrapper::-webkit-scrollbar {
+            height: 8px;
+        }
+        .message--assistant .chat-table-wrapper::-webkit-scrollbar-thumb {
+            background-color: var(--border-light);
+            border-radius: 4px;
+        }
+        .message--assistant .chat-table-wrapper::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .message--assistant .chat-table {
+            border-collapse: collapse;
+            min-width: 400px;
+            width: 100%;
+            font-size: 16px;
+            color: var(--text-primary);
+            font-family: var(--font-ia);
+        }
+        .message--assistant .chat-table thead tr {
+            background-color: var(--accent-soft);
+        }
+        .message--assistant .chat-table th {
+            font-weight: 600;
+            text-align: left;
+            color: var(--accent-primary);
+            padding: 1.2rem 1.5rem;
+            border-bottom: 2px solid var(--border-light);
+            white-space: nowrap;
+        }
+        .message--assistant .chat-table td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+            vertical-align: top;
+            line-height: 1.6;
+            word-break: normal;
+        }
+        .message--assistant .chat-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .message--assistant .chat-table tbody tr:hover {
+            background-color: var(--accent-soft);
+            transition: background-color 0.15s ease;
+        }
+
         .message--user {
             align-self: flex-end; background: var(--accent-primary); color: #FFF;
             border: 1px solid var(--accent-primary);
@@ -409,6 +565,52 @@
             font-size: 1.2rem; transition: background 0.2s;
         }
 
+        /* Botón de grabación de voz */
+        #btnVoiceInput {
+            width: 44px; height: 44px; border-radius: 50%;
+            background: var(--accent-primary); color: #FFF;
+            border: none; cursor: pointer; font-size: 1.2rem;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s;
+        }
+        #btnVoiceInput.grabando {
+            background: var(--danger);
+            box-shadow: 0 0 0 4px rgba(255,107,107,0.4);
+            animation: pulsate 1.5s infinite;
+        }
+        @keyframes pulsate {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Botón de voz en mensajes del bot */
+        .boton-voz-mensaje {
+            background: var(--accent-primary);
+            color: #FFF;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s;
+            margin-left: 8px;
+            flex-shrink: 0;
+        }
+        .boton-voz-mensaje:hover {
+            background: var(--accent-primary-hover);
+            transform: scale(1.05);
+        }
+        .boton-voz-mensaje.reproduciendo {
+            background: var(--danger);
+            box-shadow: 0 0 0 3px rgba(255,107,107,0.3);
+            animation: pulsate 1.5s infinite;
+        }
+
         @media (min-width: 500px) {
             body { display: flex; flex-direction: column; align-items: center; }
             .app-header, .bottom-nav, .view { width: 480px; }
@@ -421,7 +623,6 @@
     <div class="toast-container" id="toastContainer"></div>
     <input type="file" id="importFileInput" class="hidden-input" accept=".json,application/json">
 
-    <!-- Modal de configuración (solo tema oscuro) -->
     <div class="modal-overlay" id="settingsModal">
         <div class="modal">
             <div class="modal__title"><i class="ph ph-gear"></i> Configuración</div>
@@ -429,11 +630,16 @@
                 <span class="setting-label">Modo oscuro</span>
                 <div class="toggle-switch active" id="themeToggle"></div>
             </div>
+            <div class="setting-row" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+                <span class="setting-label">Voz (Text-to-Speech)</span>
+                <select id="vozSelect" class="form-input" style="width:100%;">
+                    <option value="default">Voces del sistema</option>
+                </select>
+            </div>
             <button class="btn btn--sm" style="margin-top:20px;" id="closeSettings">Cerrar</button>
         </div>
     </div>
 
-    <!-- Chat Panel -->
     <div class="chat-panel" id="chatPanel">
         <div class="chat-header">
             <div class="chat-header__info">
@@ -447,11 +653,12 @@
         </div>
         <div class="chat-messages" id="chatMessages">
             <div class="message message--assistant">
-                ¡Hola! Soy Mar‑IA mini. Pregúntame sobre tus clientes, deudas o productos y te ayudaré con los datos de la app.
+                ¡Hola Lety! Soy <strong>Mar‑IA mini</strong>, tu estratega financiera personal. Conozco tus pedidos y clientes al dedillo. Pregúntame cómo optimizar tus cobros, a quién priorizar o cómo mejorar tu flujo de efectivo. ¡Juntos haremos que tu catálogo brille! 💰✨
             </div>
         </div>
         <div class="chat-input-area">
-            <input type="text" id="chatInput" placeholder="Escribe tu mensaje... (acepta Markdown)" autocomplete="off">
+            <input type="text" id="chatInput" placeholder="Escribe tu mensaje..." autocomplete="off">
+            <button id="btnVoiceInput" title="Dictar mensaje"><i class="ph ph-microphone"></i></button>
             <button id="sendChat"><i class="ph ph-paper-plane-right"></i></button>
         </div>
     </div>
@@ -515,20 +722,33 @@
 
     <script>
         (function() {
-            // ====== STORAGE KEYS ======
             const STORAGE_KEY = 'letyVaultDB_v3';
             const SETTINGS_KEY = 'letyVaultSettings';
             const DEFAULT_STATE = { orders: [], currentView: 'viewDashboard' };
-
-            // API Key integrada directamente
             const DEEPSEEK_API_KEY = 'sk-646a5b86d1de4ee186dfac833541452b';
 
-            // ====== TEMA ======
+            // Variables de dictado de voz
+            let reconocimientoVoz = null;
+            let estaGrabando = false;
+            let ultimoMensajeFuePorVoz = false;
+
+            // Variables de síntesis de voz
+            let sintesisVoz = window.speechSynthesis;
+            let botonVozActivo = null;
+            let vozSeleccionada = localStorage.getItem('letyVaultVoz') || '';
+            // Variable para auto-reproducción
+            let mensajeEnviadoPorVoz = false;
+
             function getSettings() {
-                try { const stored = localStorage.getItem(SETTINGS_KEY); if (stored) return JSON.parse(stored); } catch (e) {}
+                try {
+                    const stored = localStorage.getItem(SETTINGS_KEY);
+                    if (stored) return JSON.parse(stored);
+                } catch (e) {}
                 return { theme: 'dark' };
             }
-            function saveSettings(settings) { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
+            function saveSettings(settings) {
+                localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+            }
             function applyTheme(theme) {
                 if (theme === 'light') {
                     document.body.classList.remove('dark-theme');
@@ -545,7 +765,6 @@
             const settings = getSettings();
             applyTheme(settings.theme);
 
-            // ====== ESTADO ======
             function loadState() {
                 try {
                     const stored = localStorage.getItem(STORAGE_KEY);
@@ -556,7 +775,7 @@
                                 if (!order.products && order.product) {
                                     return {
                                         ...order,
-                                        products: [{ name: order.product, catalog: order.catalog || 'L\'Bel', price: order.totalPrice }],
+                                        products: [{ name: order.product, catalog: order.catalog || "L'Bel", price: order.totalPrice }],
                                         totalPrice: order.totalPrice,
                                         debt: order.debt || (order.totalPrice - (order.initialPayment || 0))
                                     };
@@ -569,11 +788,13 @@
                 } catch (e) { console.warn('Error al leer localStorage', e); }
                 return { ...DEFAULT_STATE };
             }
-
-            function saveState(state) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { showToast('⚠️ Error al guardar.', 'error'); } }
+            function saveState(state) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (e) { showToast('⚠️ Error al guardar.', 'error'); }
+            }
             const appState = loadState();
 
-            // ====== DOM REFS ======
             const navItems = document.querySelectorAll('.nav-item');
             const views = {
                 viewDashboard: document.getElementById('viewDashboard'),
@@ -587,21 +808,22 @@
             const orderForm = document.getElementById('orderForm');
             const addProductBtn = document.getElementById('addProduct');
 
-            // ====== NAVEGACIÓN ======
             function switchView(viewId, save = false) {
                 if (!views[viewId]) return;
                 Object.values(views).forEach(v => v.classList.remove('active'));
                 views[viewId].classList.add('active');
                 navItems.forEach(item => item.classList.toggle('active', item.dataset.view === viewId));
-                if (save) { appState.currentView = viewId; saveState(appState); }
+                if (save) {
+                    appState.currentView = viewId;
+                    saveState(appState);
+                }
                 if (viewId === 'viewOrdersList') renderOrders();
                 else if (viewId === 'viewDashboard') renderDashboard();
             }
             navItems.forEach(item => item.addEventListener('click', () => switchView(item.dataset.view, true)));
             switchView(appState.currentView || 'viewDashboard', false);
 
-            // ====== UTILIDADES ======
-            function showToast(msg, type='success') {
+            function showToast(msg, type = 'success') {
                 const container = document.getElementById('toastContainer');
                 const toast = document.createElement('div');
                 toast.className = `toast toast--${type}`;
@@ -609,15 +831,17 @@
                 container.appendChild(toast);
                 void toast.offsetWidth;
                 toast.classList.add('show');
-                setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2500);
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    setTimeout(() => toast.remove(), 300);
+                }, 2500);
             }
             function formatCurrency(amount) { return '$' + Number(amount).toLocaleString('es-MX', { minimumFractionDigits: 2 }); }
-            function formatDate(iso) { const d = new Date(iso); return d.getDate().toString().padStart(2,'0') + ' ' + d.toLocaleString('es-MX', { month:'short' }); }
-            function escapeHtml(t) { const map = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}; return t.replace(/[&<>"']/g, m => map[m]); }
-            function generateId() { return Date.now().toString(36) + Math.random().toString(36).substring(2,6); }
+            function formatDate(iso) { const d = new Date(iso); return d.getDate().toString().padStart(2, '0') + ' ' + d.toLocaleString('es-MX', { month: 'short' }); }
+            function escapeHtml(t) { const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }; return t.replace(/[&<>"']/g, m => map[m]); }
+            function generateId() { return Date.now().toString(36) + Math.random().toString(36).substring(2, 6); }
             function getCatalogClass(catalog) { return catalog === "L'Bel" ? 'catalog-lbel' : catalog === 'Ésika' ? 'catalog-esika' : 'catalog-cyzone'; }
 
-            // ====== CRUD ======
             function addOrder({ clientName, products, initialPayment }) {
                 if (!clientName?.trim()) { showToast('Nombre del cliente obligatorio', 'error'); return null; }
                 if (!products?.length) { showToast('Agrega al menos un producto', 'error'); return null; }
@@ -629,15 +853,22 @@
                 const anticipo = parseFloat(initialPayment) || 0;
                 if (anticipo > totalPrice) { showToast('Anticipo mayor al total', 'error'); return null; }
                 const debt = totalPrice - anticipo;
+                const payments = [];
+                if (anticipo > 0) payments.push({ amount: anticipo, date: new Date().toISOString(), type: 'anticipo' });
                 const newOrder = {
                     id: generateId(),
                     clientName: clientName.trim(),
                     products: products.map(p => ({ name: p.name.trim(), catalog: p.catalog, price: parseFloat(p.price) })),
-                    totalPrice, initialPayment: anticipo, debt, payments: [], createdAt: new Date().toISOString()
+                    totalPrice,
+                    initialPayment: anticipo,
+                    debt,
+                    payments,
+                    createdAt: new Date().toISOString()
                 };
                 appState.orders.push(newOrder);
                 saveState(appState);
-                renderOrders(); renderDashboard();
+                renderOrders();
+                renderDashboard();
                 showToast(`Pedido guardado. Deuda: ${formatCurrency(debt)}`);
                 return newOrder;
             }
@@ -647,9 +878,11 @@
                 const amt = parseFloat(amount);
                 if (isNaN(amt) || amt <= 0) { showToast('Monto inválido', 'error'); return false; }
                 if (amt > order.debt) { showToast('Supera la deuda', 'error'); return false; }
-                order.payments.push({ amount: amt, date: new Date().toISOString() });
+                order.payments.push({ amount: amt, date: new Date().toISOString(), type: 'abono' });
                 order.debt = Math.round((order.debt - amt) * 100) / 100;
-                saveState(appState); renderOrders(); renderDashboard();
+                saveState(appState);
+                renderOrders();
+                renderDashboard();
                 showToast(`Abono registrado. Deuda restante: ${formatCurrency(order.debt)}`);
                 return true;
             }
@@ -658,15 +891,16 @@
                 if (idx === -1) { showToast('No encontrado', 'error'); return false; }
                 const name = appState.orders[idx].clientName;
                 appState.orders.splice(idx, 1);
-                saveState(appState); renderOrders(); renderDashboard();
+                saveState(appState);
+                renderOrders();
+                renderDashboard();
                 showToast(`Pedido de ${name} eliminado`);
                 return true;
             }
 
-            // ====== RENDER ======
             function renderOrders() {
                 if (!ordersContainer) return;
-                const orders = [...appState.orders].sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+                const orders = [...appState.orders].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
                 if (!orders.length) {
                     ordersContainer.innerHTML = `<div class="empty-state"><i class="ph ph-receipt"></i><div class="empty-state__text">Sin pedidos</div></div>`;
                     return;
@@ -706,8 +940,8 @@
             function renderDashboard() {
                 if (!dashboardStats) return;
                 const total = appState.orders.length;
-                const deuda = appState.orders.reduce((s,o)=> s + o.debt, 0);
-                const ventas = appState.orders.reduce((s,o)=> s + o.totalPrice, 0);
+                const deuda = appState.orders.reduce((s, o) => s + o.debt, 0);
+                const ventas = appState.orders.reduce((s, o) => s + o.totalPrice, 0);
                 const recaudado = ventas - deuda;
                 dashboardStats.innerHTML = `
                     <div class="stat-card stat-card--highlight"><i class="ph ph-shopping-bag"></i><div class="stat-card__value">${total}</div><div class="stat-card__label">Pedidos</div></div>
@@ -716,7 +950,6 @@
                     <div class="stat-card stat-card--success"><i class="ph ph-check-square"></i><div class="stat-card__value">${formatCurrency(recaudado)}</div><div class="stat-card__label">Recaudado</div></div>`;
             }
 
-            // ====== EVENTOS UI ======
             ordersContainer.addEventListener('click', e => {
                 const card = e.target.closest('.order-card');
                 if (!card) return;
@@ -730,7 +963,7 @@
                 } else if (e.target.closest('.btn--whatsapp')) {
                     let phone = prompt(`WhatsApp de ${order.clientName} (código país):`, '');
                     if (!phone) return;
-                    phone = phone.replace(/\D/g,'');
+                    phone = phone.replace(/\D/g, '');
                     if (phone.length < 10) { showToast('Número inválido', 'error'); return; }
                     const plist = order.products.map(p => `• ${p.name} (${p.catalog}) - ${formatCurrency(p.price)}`).join('%0A');
                     const msg = `Hola ${order.clientName},%0A%0A` +
@@ -817,7 +1050,7 @@
                 const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
                 const a = document.createElement('a');
                 a.href = URL.createObjectURL(blob);
-                a.download = `letyvault-backup-${new Date().toISOString().slice(0,10)}.json`;
+                a.download = `letyvault-backup-${new Date().toISOString().slice(0, 10)}.json`;
                 a.click();
             });
             document.getElementById('btnImport').addEventListener('click', () => importFileInput.click());
@@ -833,7 +1066,8 @@
                         appState.orders = data.orders;
                         appState.currentView = data.currentView || 'viewDashboard';
                         saveState(appState);
-                        renderOrders(); renderDashboard();
+                        renderOrders();
+                        renderDashboard();
                         switchView(appState.currentView, false);
                         showToast('Datos importados');
                     } catch (err) { showToast('Archivo inválido', 'error'); }
@@ -846,18 +1080,17 @@
                 if (confirm('¿Eliminar todos los pedidos?')) {
                     appState.orders = [];
                     saveState(appState);
-                    renderOrders(); renderDashboard();
+                    renderOrders();
+                    renderDashboard();
                     showToast('Datos reiniciados');
                 }
             });
 
-            // ====== CONFIGURACIÓN ======
             const settingsModal = document.getElementById('settingsModal');
             const themeToggle = document.getElementById('themeToggle');
             document.getElementById('btnSettings').addEventListener('click', () => settingsModal.classList.add('active'));
             document.getElementById('closeSettings').addEventListener('click', () => settingsModal.classList.remove('active'));
             settingsModal.addEventListener('click', e => { if (e.target === settingsModal) settingsModal.classList.remove('active'); });
-
             themeToggle.addEventListener('click', () => {
                 const newTheme = document.body.classList.contains('dark-theme') ? 'light' : 'dark';
                 applyTheme(newTheme);
@@ -865,25 +1098,43 @@
                 saveSettings(settings);
             });
 
-            // ====== CHAT IA (STREAMING PALABRA POR PALABRA) ======
             const chatPanel = document.getElementById('chatPanel');
             const chatMessages = document.getElementById('chatMessages');
             const chatInput = document.getElementById('chatInput');
             const sendBtn = document.getElementById('sendChat');
             const openChatBtn = document.getElementById('openChatBtn');
             const closeChatBtn = document.getElementById('closeChat');
+            const btnVoiceInput = document.getElementById('btnVoiceInput');
 
             openChatBtn.addEventListener('click', () => chatPanel.classList.add('open'));
             closeChatBtn.addEventListener('click', () => chatPanel.classList.remove('open'));
 
             function getSystemPrompt() {
                 const orders = appState.orders;
-                if (!orders.length) return "Eres Mar‑IA mini, asistente de LetyVault. Creada por Mario Vázquez (Ing. en Sistemas). Actualmente no hay pedidos registrados.";
-                let text = "Eres Mar‑IA mini, asistente de LetyVault. Creada por Mario Vázquez, Ing. en Sistemas. Conoces los siguientes datos de la aplicación:\n";
-                orders.forEach(o => {
-                    text += `- Cliente: ${o.clientName}. Productos: ${o.products.map(p => p.name + ' (' + p.catalog + ') $' + p.price).join(', ')}. Total: $${o.totalPrice}. Deuda: $${o.debt}. Pagos: ${o.payments.length ? o.payments.map(p => '$'+p.amount).join(', ') : 'ninguno'}.\n`;
-                });
-                return text;
+                let dataText = '';
+                if (orders.length === 0) {
+                    dataText = 'Aún no hay pedidos registrados.';
+                } else {
+                    dataText = 'Datos actuales de la aplicación:\n';
+                    orders.forEach(o => {
+                        dataText += `- Cliente: ${o.clientName}. Productos: ${o.products.map(p => p.name + ' (' + p.catalog + ') $' + p.price).join(', ')}. Total: $${o.totalPrice}. Deuda: $${o.debt}. Pagos: ${o.payments.length ? o.payments.map(p => '$' + p.amount).join(', ') : 'ninguno'}.\n`;
+                    });
+                }
+                return `Eres Mar‑IA mini, una asesora financiera experta en cobranza para catálogos de productos de belleza (L'Bel, Ésika, Cyzone). Fuiste creada por Mario Vázquez, Ing. en Sistemas, para ayudar a Lety a gestionar su negocio de ventas por catálogo.
+
+Tu misión es actuar como una estratega financiera amable, motivadora y muy práctica. Debes analizar los datos de clientes, pedidos, deudas y abonos que te proporciono en cada conversación, y ofrecer consejos accionables para optimizar el flujo de caja, reducir la morosidad y aumentar la rentabilidad.
+
+Cuando respondas:
+- Sé siempre cálida y alentadora. Usa un tono positivo pero profesional.
+- Prioriza la información financiera: señala quién debe más, quién está al día, y sugiere un orden de contacto para cobrar.
+- Ofrece estrategias de cobro personalizadas (mensajes de WhatsApp, recordatorios, ofertas de pago fraccionado si es posible).
+- Ayuda a Lety a entender sus métricas clave: deuda total, porcentaje recaudado, clientes recurrentes, etc.
+- Si no hay datos, anímala a registrar sus pedidos para que puedas ayudarla mejor.
+- Utiliza formato Markdown para estructurar tus respuestas (listas, negritas, etc.) y facilitar la lectura.
+
+Actualmente los datos son:\n${dataText}
+
+Recuerda siempre terminar tus respuestas con una frase motivadora como "¡Juntos haremos crecer tu catálogo!" o "Estoy aquí para ayudarte a brillar, Lety."`;
             }
 
             function renderMarkdown(text) {
@@ -902,9 +1153,128 @@
                 return html;
             }
 
+            function envolverTablas(contenedor) {
+                const tablas = contenedor.querySelectorAll('table');
+                tablas.forEach(tabla => {
+                    if (tabla.parentElement.classList.contains('chat-table-wrapper')) return;
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'chat-table-wrapper';
+                    tabla.parentNode.insertBefore(wrapper, tabla);
+                    wrapper.appendChild(tabla);
+                    tabla.classList.add('chat-table');
+                });
+            }
+
+            function agregarBotonVoz(mensajeDiv) {
+                const existente = mensajeDiv.querySelector('.boton-voz-mensaje');
+                if (existente) existente.remove();
+
+                const botonVoz = document.createElement('button');
+                botonVoz.className = 'boton-voz-mensaje';
+                botonVoz.innerHTML = '<i class="ph ph-speaker-high"></i>';
+                botonVoz.title = 'Escuchar mensaje';
+                botonVoz.addEventListener('click', () => {
+                    leerTexto(mensajeDiv.innerText, botonVoz);
+                });
+                mensajeDiv.appendChild(botonVoz);
+            }
+
+            function addChatMessage(text, role) {
+                const msgDiv = document.createElement('div');
+                msgDiv.className = `message message--${role}`;
+                if (role === 'assistant') {
+                    msgDiv.innerHTML = renderMarkdown(text);
+                    envolverTablas(msgDiv);
+                    agregarBotonVoz(msgDiv);
+                } else {
+                    msgDiv.textContent = text;
+                }
+                chatMessages.appendChild(msgDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                return msgDiv;
+            }
+
+            function leerTexto(texto, elementoBoton) {
+                if (!sintesisVoz) {
+                    showToast('Tu navegador no soporta síntesis de voz', 'error');
+                    return;
+                }
+                if (!texto || !texto.trim()) return;
+
+                if (botonVozActivo === elementoBoton && sintesisVoz.speaking) {
+                    sintesisVoz.cancel();
+                    return;
+                }
+
+                sintesisVoz.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(texto);
+                utterance.lang = 'es-ES';
+                const voz = obtenerVozPorNombre(vozSeleccionada);
+                if (voz) utterance.voice = voz;
+
+                utterance.onstart = () => {
+                    botonVozActivo = elementoBoton;
+                    elementoBoton.classList.add('reproduciendo');
+                    elementoBoton.innerHTML = '<i class="ph ph-stop"></i>';
+                };
+                utterance.onend = () => {
+                    if (botonVozActivo === elementoBoton) {
+                        botonVozActivo = null;
+                        elementoBoton.classList.remove('reproduciendo');
+                        elementoBoton.innerHTML = '<i class="ph ph-speaker-high"></i>';
+                    }
+                };
+                utterance.onerror = () => {
+                    if (botonVozActivo === elementoBoton) {
+                        botonVozActivo = null;
+                        elementoBoton.classList.remove('reproduciendo');
+                        elementoBoton.innerHTML = '<i class="ph ph-speaker-high"></i>';
+                    }
+                };
+
+                sintesisVoz.speak(utterance);
+            }
+
+            function cargarVoces() {
+                if (!sintesisVoz) return;
+                const voces = sintesisVoz.getVoices();
+                const select = document.getElementById('vozSelect');
+                if (!select) return;
+                select.innerHTML = '';
+                const opcionDefault = document.createElement('option');
+                opcionDefault.value = '';
+                opcionDefault.textContent = 'Voz por defecto';
+                select.appendChild(opcionDefault);
+                voces.forEach((voz) => {
+                    if (voz.lang && voz.lang.startsWith('es')) {
+                        const opcion = document.createElement('option');
+                        opcion.value = voz.name;
+                        opcion.textContent = `${voz.name} (${voz.lang})`;
+                        select.appendChild(opcion);
+                    }
+                });
+                if (vozSeleccionada) select.value = vozSeleccionada;
+            }
+
+            function guardarVozSeleccionada(nombre) {
+                vozSeleccionada = nombre;
+                localStorage.setItem('letyVaultVoz', nombre);
+            }
+
+            function obtenerVozPorNombre(nombre) {
+                if (!sintesisVoz || !nombre) return null;
+                const voces = sintesisVoz.getVoices();
+                return voces.find(v => v.name === nombre) || null;
+            }
+
             async function sendMessage() {
                 const message = chatInput.value.trim();
                 if (!message) return;
+
+                mensajeEnviadoPorVoz = ultimoMensajeFuePorVoz;
+                ultimoMensajeFuePorVoz = false;
+
                 chatInput.disabled = true;
                 sendBtn.disabled = true;
                 addChatMessage(message, 'user');
@@ -919,6 +1289,7 @@
                 chatMessages.scrollTop = chatMessages.scrollHeight;
 
                 let fullContent = '';
+                let displayedWords = [];
                 let wordQueue = [];
                 let typingInterval = null;
                 let streamClosed = false;
@@ -926,32 +1297,37 @@
                 function typeNextWord() {
                     if (wordQueue.length > 0) {
                         const word = wordQueue.shift();
-                        // Escapar palabra para mostrarla como texto
-                        const escapedWord = escapeHtml(word);
-                        // Si no hay texto mostrado, quitamos los puntitos
-                        if (!assistantMsg.textContent) {
-                            assistantMsg.innerHTML = '';
+                        if (word === '\n') {
+                            displayedWords.push('\n');
+                        } else {
+                            displayedWords.push(word);
                         }
-                        assistantMsg.innerHTML += escapedWord + ' ';
+                        const displayedText = displayedWords.join(' ').replace(/ \n /g, '\n').replace(/^ | $/g, '');
+                        assistantMsg.innerHTML = renderMarkdown(displayedText) + '<span class="typing-dots"></span>';
+                        envolverTablas(assistantMsg);
                         chatMessages.scrollTop = chatMessages.scrollHeight;
                     } else if (streamClosed) {
-                        // Si ya terminó el stream y no hay más palabras, limpiar intervalo
                         clearInterval(typingInterval);
-                        // Quitar puntitos y renderizar markdown
                         if (dotsSpan.parentNode) dotsSpan.remove();
                         assistantMsg.innerHTML = renderMarkdown(fullContent);
+                        envolverTablas(assistantMsg);
+                        agregarBotonVoz(assistantMsg);
                         chatInput.disabled = false;
                         sendBtn.disabled = false;
                         chatInput.focus();
+
+                        if (mensajeEnviadoPorVoz && fullContent && fullContent.trim()) {
+                            const botonVoz = assistantMsg.querySelector('.boton-voz-mensaje');
+                            if (botonVoz) leerTexto(fullContent, botonVoz);
+                        }
+                        mensajeEnviadoPorVoz = false;
                     }
                 }
 
                 function addWordsToQueue(text) {
-                    // Dividir por espacios, pero mantener saltos de línea como palabras especiales
                     const parts = text.split(/(\s+)/);
                     for (const part of parts) {
                         if (part.trim() === '' && part.includes('\n')) {
-                            // agregar salto de línea como palabra especial
                             wordQueue.push('\n');
                         } else if (part.trim() !== '') {
                             wordQueue.push(part.trim());
@@ -959,8 +1335,7 @@
                     }
                 }
 
-                // Iniciar intervalo de escritura
-                typingInterval = setInterval(typeNextWord, 50); // velocidad ajustable
+                typingInterval = setInterval(typeNextWord, 50);
 
                 try {
                     const response = await fetch('https://api.deepseek.com/v1/chat/completions', {
@@ -1010,26 +1385,78 @@
                         }
                     }
                 } catch (error) {
-                    fullContent = 'Error de conexión.';
+                    fullContent = 'Error de conexión. Por favor, inténtalo de nuevo.';
                     streamClosed = true;
                 }
             }
 
-            function addChatMessage(text, role) {
-                const msgDiv = document.createElement('div');
-                msgDiv.className = `message message--${role}`;
-                if (role === 'assistant') {
-                    msgDiv.innerHTML = renderMarkdown(text);
-                } else {
-                    msgDiv.textContent = text;
-                }
-                chatMessages.appendChild(msgDiv);
-                chatMessages.scrollTop = chatMessages.scrollHeight;
-                return msgDiv;
-            }
-
             sendBtn.addEventListener('click', sendMessage);
             chatInput.addEventListener('keypress', e => { if (e.key === 'Enter') sendMessage(); });
+
+            function iniciarReconocimientoVoz() {
+                const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+                if (!SR) {
+                    if (btnVoiceInput) btnVoiceInput.disabled = true;
+                    return;
+                }
+
+                reconocimientoVoz = new SR();
+                reconocimientoVoz.lang = 'es-ES';
+                reconocimientoVoz.continuous = false;
+                reconocimientoVoz.interimResults = false;
+
+                reconocimientoVoz.onstart = () => {
+                    estaGrabando = true;
+                    btnVoiceInput.classList.add('grabando');
+                };
+
+                reconocimientoVoz.onresult = (event) => {
+                    const textoVoz = event.results[0][0].transcript.trim();
+                    if (!textoVoz) return;
+                    chatInput.value = textoVoz;
+                    ultimoMensajeFuePorVoz = true;
+                    sendMessage();
+                };
+
+                reconocimientoVoz.onend = () => {
+                    estaGrabando = false;
+                    btnVoiceInput.classList.remove('grabando');
+                };
+
+                reconocimientoVoz.onerror = () => {
+                    estaGrabando = false;
+                    btnVoiceInput.classList.remove('grabando');
+                };
+            }
+
+            function alternarGrabacion() {
+                if (!reconocimientoVoz) return;
+                try {
+                    if (estaGrabando) {
+                        reconocimientoVoz.stop();
+                    } else {
+                        reconocimientoVoz.start();
+                    }
+                } catch (e) {
+                    estaGrabando = false;
+                    btnVoiceInput.classList.remove('grabando');
+                }
+            }
+
+            btnVoiceInput.addEventListener('click', alternarGrabacion);
+
+            if (sintesisVoz) {
+                cargarVoces();
+                sintesisVoz.onvoiceschanged = cargarVoces;
+                document.getElementById('vozSelect').addEventListener('change', (e) => {
+                    guardarVozSeleccionada(e.target.value);
+                });
+            }
+
+            iniciarReconocimientoVoz();
+
+            const primerMensaje = chatMessages.querySelector('.message--assistant');
+            if (primerMensaje) agregarBotonVoz(primerMensaje);
 
             renderDashboard();
             renderOrders();
