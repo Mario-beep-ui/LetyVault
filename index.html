@@ -191,6 +191,13 @@
         .btn--whatsapp:hover { background: #1ea94c; box-shadow: 0 6px 16px rgba(37,211,102,0.4); }
         .btn--sm { padding: 10px 16px; font-size: 0.8rem; flex: 1; }
         .btn--icon { width: 40px; height: 40px; padding: 0; flex: 0 0 auto; }
+        .btn--edit {
+            background: var(--accent-secondary);
+            color: var(--accent-primary);
+            box-shadow: none;
+            flex: 0.5;
+        }
+        .btn--edit:hover { background: var(--accent-soft); }
 
         .order-card {
             background: var(--bg-card); border-radius: var(--radius-md); padding: 18px 18px;
@@ -374,242 +381,73 @@
             line-height: 1.7;
             word-break: break-word;
         }
-        .message--assistant p {
-            font-size: 16px;
-            line-height: 1.75;
-            margin-bottom: 0.8rem;
-        }
-        .message--assistant h1 {
-            font-size: 22px;
-            font-weight: 700;
-            line-height: 1.4;
-            margin: 1.4rem 0 0.6rem;
-            letter-spacing: -0.01em;
-            color: var(--text-primary);
-        }
-        .message--assistant h2 {
-            font-size: 20px;
-            font-weight: 700;
-            line-height: 1.4;
-            margin: 1.2rem 0 0.5rem;
-            letter-spacing: -0.01em;
-            color: var(--text-primary);
-        }
-        .message--assistant h3 {
-            font-size: 18px;
-            font-weight: 600;
-            line-height: 1.4;
-            margin: 1rem 0 0.4rem;
-            color: var(--text-primary);
-        }
-        .message--assistant h4,
-        .message--assistant h5,
-        .message--assistant h6 {
-            font-size: 16px;
-            font-weight: 600;
-            line-height: 1.5;
-            margin: 0.8rem 0 0.3rem;
-            color: var(--text-primary);
-        }
-        .message--assistant ul,
-        .message--assistant ol {
-            font-size: 16px;
-            line-height: 1.75;
-            padding-left: 2.2rem;
-            margin-bottom: 0.8rem;
-        }
-        .message--assistant li {
-            margin-bottom: 0.35rem;
-        }
-        .message--assistant strong {
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-        .message--assistant em {
-            font-style: italic;
-            color: var(--text-secondary);
-        }
-        .message--assistant code {
-            font-family: var(--font-code);
-            font-size: 14px;
-            background: var(--accent-soft);
-            color: var(--accent-primary);
-            padding: 0.2em 0.4em;
-            border-radius: 4px;
-        }
-        .message--assistant pre {
-            background: var(--bg-input);
-            border: 1px solid var(--border-light);
-            border-radius: 12px;
-            padding: 1.5rem;
-            overflow-x: auto;
-            margin: 1.2rem 0;
-            font-family: var(--font-code);
-            font-size: 14px;
-            line-height: 1.6;
-            color: var(--text-primary);
-            scrollbar-width: thin;
+        .message--assistant p { font-size: 16px; line-height: 1.75; margin-bottom: 0.8rem; }
+        .message--assistant h1 { font-size: 22px; font-weight: 700; line-height: 1.4; margin: 1.4rem 0 0.6rem; letter-spacing: -0.01em; color: var(--text-primary); }
+        .message--assistant h2 { font-size: 20px; font-weight: 700; line-height: 1.4; margin: 1.2rem 0 0.5rem; letter-spacing: -0.01em; color: var(--text-primary); }
+        .message--assistant h3 { font-size: 18px; font-weight: 600; line-height: 1.4; margin: 1rem 0 0.4rem; color: var(--text-primary); }
+        .message--assistant h4, .message--assistant h5, .message--assistant h6 { font-size: 16px; font-weight: 600; line-height: 1.5; margin: 0.8rem 0 0.3rem; color: var(--text-primary); }
+        .message--assistant ul, .message--assistant ol { font-size: 16px; line-height: 1.75; padding-left: 2.2rem; margin-bottom: 0.8rem; }
+        .message--assistant li { margin-bottom: 0.35rem; }
+        .message--assistant strong { font-weight: 700; color: var(--text-primary); }
+        .message--assistant em { font-style: italic; color: var(--text-secondary); }
+        .message--assistant code { font-family: var(--font-code); font-size: 14px; background: var(--accent-soft); color: var(--accent-primary); padding: 0.2em 0.4em; border-radius: 4px; }
+        .message--assistant pre { background: var(--bg-input); border: 1px solid var(--border-light); border-radius: 12px; padding: 1.5rem; overflow-x: auto; margin: 1.2rem 0; font-family: var(--font-code); font-size: 14px; line-height: 1.6; color: var(--text-primary); scrollbar-width: thin; scrollbar-color: var(--border-light) transparent; }
+        .message--assistant pre::-webkit-scrollbar { height: 8px; }
+        .message--assistant pre::-webkit-scrollbar-thumb { background-color: var(--border-light); border-radius: 4px; }
+        .message--assistant pre::-webkit-scrollbar-track { background: transparent; }
+        .message--assistant blockquote { border-left: 4px solid var(--accent-primary); padding-left: 1.2rem; margin: 1rem 0; color: var(--text-secondary); font-style: italic; }
+        .message--assistant a { color: var(--accent-primary); text-decoration: underline; }
+
+        /* Tablas */
+        .chat-table-wrapper {
+            width: 100%; overflow-x: auto; overflow-y: visible; margin: 1.5rem 0;
+            border: 1px solid var(--border-light); border-radius: 12px;
+            background: transparent; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            -webkit-overflow-scrolling: touch; scrollbar-width: thin;
             scrollbar-color: var(--border-light) transparent;
         }
-        .message--assistant pre::-webkit-scrollbar {
-            height: 8px;
+        .chat-table-wrapper::-webkit-scrollbar { height: 8px; }
+        .chat-table-wrapper::-webkit-scrollbar-thumb { background-color: var(--border-light); border-radius: 4px; }
+        .chat-table-wrapper::-webkit-scrollbar-track { background: transparent; }
+        .chat-table {
+            border-collapse: collapse; min-width: 400px; width: 100%;
+            font-size: 16px; color: var(--text-primary); font-family: var(--font-ia);
         }
-        .message--assistant pre::-webkit-scrollbar-thumb {
-            background-color: var(--border-light);
-            border-radius: 4px;
-        }
-        .message--assistant pre::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        .message--assistant blockquote {
-            border-left: 4px solid var(--accent-primary);
-            padding-left: 1.2rem;
-            margin: 1rem 0;
-            color: var(--text-secondary);
-            font-style: italic;
-        }
-        .message--assistant a {
-            color: var(--accent-primary);
-            text-decoration: underline;
-        }
-        .message--assistant .chat-table-wrapper {
-            width: 100%;
-            overflow-x: auto;
-            overflow-y: visible;
-            margin: 1.5rem 0;
-            border: 1px solid var(--border-light);
-            border-radius: 12px;
-            background: transparent;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: thin;
-            scrollbar-color: var(--border-light) transparent;
-        }
-        .message--assistant .chat-table-wrapper::-webkit-scrollbar {
-            height: 8px;
-        }
-        .message--assistant .chat-table-wrapper::-webkit-scrollbar-thumb {
-            background-color: var(--border-light);
-            border-radius: 4px;
-        }
-        .message--assistant .chat-table-wrapper::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        .message--assistant .chat-table {
-            border-collapse: collapse;
-            min-width: 400px;
-            width: 100%;
-            font-size: 16px;
-            color: var(--text-primary);
-            font-family: var(--font-ia);
-        }
-        .message--assistant .chat-table thead tr {
-            background-color: var(--accent-soft);
-        }
-        .message--assistant .chat-table th {
-            font-weight: 600;
-            text-align: left;
-            color: var(--accent-primary);
-            padding: 1.2rem 1.5rem;
-            border-bottom: 2px solid var(--border-light);
+        .chat-table thead tr { background-color: var(--accent-soft); }
+        .chat-table th {
+            font-weight: 600; text-align: left; color: var(--accent-primary);
+            padding: 1.2rem 1.5rem; border-bottom: 2px solid var(--border-light);
             white-space: nowrap;
         }
-        .message--assistant .chat-table td {
-            padding: 1.2rem 1.5rem;
-            border-bottom: 1px solid var(--border-light);
-            vertical-align: top;
-            line-height: 1.6;
-            word-break: normal;
+        .chat-table td {
+            padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--border-light);
+            vertical-align: top; line-height: 1.6; word-break: normal;
         }
-        .message--assistant .chat-table tbody tr:last-child td {
-            border-bottom: none;
-        }
-        .message--assistant .chat-table tbody tr:hover {
-            background-color: var(--accent-soft);
-            transition: background-color 0.15s ease;
-        }
+        .chat-table tbody tr:last-child td { border-bottom: none; }
+        .chat-table tbody tr:hover { background-color: var(--accent-soft); transition: background-color 0.15s ease; }
 
-        .message--user {
-            align-self: flex-end; background: var(--accent-primary); color: #FFF;
-            border: 1px solid var(--accent-primary);
-        }
-        .typing-dots {
-            display: inline-block;
-        }
-        .typing-dots::after {
-            content: '...';
-            animation: ellipsis 1.5s infinite steps(4, end);
-            display: inline-block;
-            overflow: hidden;
-            vertical-align: bottom;
-        }
-        @keyframes ellipsis {
-            0% { width: 0; }
-            25% { width: 1ch; }
-            50% { width: 2ch; }
-            75% { width: 3ch; }
-            100% { width: 0; }
-        }
-        .chat-input-area {
-            padding: 16px; border-top: 1px solid var(--border-light);
-            display: flex; gap: 8px;
-        }
-        .chat-input-area input {
-            flex: 1; padding: 12px 14px; border-radius: var(--radius-pill);
-            border: 1px solid var(--border-light); background: var(--bg-input);
-            color: var(--text-primary); font-size: 0.9rem; outline: none;
-        }
-        .chat-input-area button {
-            width: 44px; height: 44px; border-radius: 50%; border: none;
-            background: var(--accent-primary); color: #FFF; cursor: pointer;
-            font-size: 1.2rem; transition: background 0.2s;
-        }
+        .message--user { align-self: flex-end; background: var(--accent-primary); color: #FFF; border: 1px solid var(--accent-primary); }
+        .typing-dots { display: inline-block; }
+        .typing-dots::after { content: '...'; animation: ellipsis 1.5s infinite steps(4, end); display: inline-block; overflow: hidden; vertical-align: bottom; }
+        @keyframes ellipsis { 0% { width: 0; } 25% { width: 1ch; } 50% { width: 2ch; } 75% { width: 3ch; } 100% { width: 0; } }
+        .chat-input-area { padding: 16px; border-top: 1px solid var(--border-light); display: flex; gap: 8px; }
+        .chat-input-area input { flex: 1; padding: 12px 14px; border-radius: var(--radius-pill); border: 1px solid var(--border-light); background: var(--bg-input); color: var(--text-primary); font-size: 0.9rem; outline: none; }
+        .chat-input-area button { width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--accent-primary); color: #FFF; cursor: pointer; font-size: 1.2rem; transition: background 0.2s; }
 
-        /* Botón de grabación de voz */
         #btnVoiceInput {
             width: 44px; height: 44px; border-radius: 50%;
-            background: var(--accent-primary); color: #FFF;
-            border: none; cursor: pointer; font-size: 1.2rem;
-            display: flex; align-items: center; justify-content: center;
-            transition: background 0.2s;
+            background: var(--accent-primary); color: #FFF; border: none; cursor: pointer;
+            font-size: 1.2rem; display: flex; align-items: center; justify-content: center; transition: background 0.2s;
         }
-        #btnVoiceInput.grabando {
-            background: var(--danger);
-            box-shadow: 0 0 0 4px rgba(255,107,107,0.4);
-            animation: pulsate 1.5s infinite;
-        }
-        @keyframes pulsate {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-
-        /* Botón de voz en mensajes del bot */
+        #btnVoiceInput.grabando { background: var(--danger); box-shadow: 0 0 0 4px rgba(255,107,107,0.4); animation: pulsate 1.5s infinite; }
+        @keyframes pulsate { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
         .boton-voz-mensaje {
-            background: var(--accent-primary);
-            color: #FFF;
-            border: none;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 1rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.25s;
-            margin-left: 8px;
-            flex-shrink: 0;
+            background: var(--accent-primary); color: #FFF; border: none; width: 36px; height: 36px;
+            border-radius: 50%; cursor: pointer; font-size: 1rem; display: inline-flex;
+            align-items: center; justify-content: center; transition: all 0.25s; margin-left: 8px; flex-shrink: 0;
         }
-        .boton-voz-mensaje:hover {
-            background: var(--accent-primary-hover);
-            transform: scale(1.05);
-        }
-        .boton-voz-mensaje.reproduciendo {
-            background: var(--danger);
-            box-shadow: 0 0 0 3px rgba(255,107,107,0.3);
-            animation: pulsate 1.5s infinite;
-        }
+        .boton-voz-mensaje:hover { background: var(--accent-primary-hover); transform: scale(1.05); }
+        .boton-voz-mensaje.reproduciendo { background: var(--danger); box-shadow: 0 0 0 3px rgba(255,107,107,0.3); animation: pulsate 1.5s infinite; }
 
         @media (min-width: 500px) {
             body { display: flex; flex-direction: column; align-items: center; }
@@ -727,28 +565,22 @@
             const DEFAULT_STATE = { orders: [], currentView: 'viewDashboard' };
             const DEEPSEEK_API_KEY = 'sk-646a5b86d1de4ee186dfac833541452b';
 
-            // Variables de dictado de voz
             let reconocimientoVoz = null;
             let estaGrabando = false;
             let ultimoMensajeFuePorVoz = false;
-
-            // Variables de síntesis de voz
             let sintesisVoz = window.speechSynthesis;
             let botonVozActivo = null;
             let vozSeleccionada = localStorage.getItem('letyVaultVoz') || '';
-            // Variable para auto-reproducción
             let mensajeEnviadoPorVoz = false;
 
+            // Nueva variable para edición
+            let editandoPedidoId = null;
+
             function getSettings() {
-                try {
-                    const stored = localStorage.getItem(SETTINGS_KEY);
-                    if (stored) return JSON.parse(stored);
-                } catch (e) {}
+                try { const stored = localStorage.getItem(SETTINGS_KEY); if (stored) return JSON.parse(stored); } catch (e) {}
                 return { theme: 'dark' };
             }
-            function saveSettings(settings) {
-                localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-            }
+            function saveSettings(settings) { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
             function applyTheme(theme) {
                 if (theme === 'light') {
                     document.body.classList.remove('dark-theme');
@@ -788,11 +620,7 @@
                 } catch (e) { console.warn('Error al leer localStorage', e); }
                 return { ...DEFAULT_STATE };
             }
-            function saveState(state) {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                } catch (e) { showToast('⚠️ Error al guardar.', 'error'); }
-            }
+            function saveState(state) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { showToast('⚠️ Error al guardar.', 'error'); } }
             const appState = loadState();
 
             const navItems = document.querySelectorAll('.nav-item');
@@ -813,10 +641,7 @@
                 Object.values(views).forEach(v => v.classList.remove('active'));
                 views[viewId].classList.add('active');
                 navItems.forEach(item => item.classList.toggle('active', item.dataset.view === viewId));
-                if (save) {
-                    appState.currentView = viewId;
-                    saveState(appState);
-                }
+                if (save) { appState.currentView = viewId; saveState(appState); }
                 if (viewId === 'viewOrdersList') renderOrders();
                 else if (viewId === 'viewDashboard') renderDashboard();
             }
@@ -831,10 +656,7 @@
                 container.appendChild(toast);
                 void toast.offsetWidth;
                 toast.classList.add('show');
-                setTimeout(() => {
-                    toast.classList.remove('show');
-                    setTimeout(() => toast.remove(), 300);
-                }, 2500);
+                setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 2500);
             }
             function formatCurrency(amount) { return '$' + Number(amount).toLocaleString('es-MX', { minimumFractionDigits: 2 }); }
             function formatDate(iso) { const d = new Date(iso); return d.getDate().toString().padStart(2, '0') + ' ' + d.toLocaleString('es-MX', { month: 'short' }); }
@@ -859,16 +681,10 @@
                     id: generateId(),
                     clientName: clientName.trim(),
                     products: products.map(p => ({ name: p.name.trim(), catalog: p.catalog, price: parseFloat(p.price) })),
-                    totalPrice,
-                    initialPayment: anticipo,
-                    debt,
-                    payments,
-                    createdAt: new Date().toISOString()
+                    totalPrice, initialPayment: anticipo, debt, payments, createdAt: new Date().toISOString()
                 };
                 appState.orders.push(newOrder);
-                saveState(appState);
-                renderOrders();
-                renderDashboard();
+                saveState(appState); renderOrders(); renderDashboard();
                 showToast(`Pedido guardado. Deuda: ${formatCurrency(debt)}`);
                 return newOrder;
             }
@@ -880,9 +696,7 @@
                 if (amt > order.debt) { showToast('Supera la deuda', 'error'); return false; }
                 order.payments.push({ amount: amt, date: new Date().toISOString(), type: 'abono' });
                 order.debt = Math.round((order.debt - amt) * 100) / 100;
-                saveState(appState);
-                renderOrders();
-                renderDashboard();
+                saveState(appState); renderOrders(); renderDashboard();
                 showToast(`Abono registrado. Deuda restante: ${formatCurrency(order.debt)}`);
                 return true;
             }
@@ -891,11 +705,82 @@
                 if (idx === -1) { showToast('No encontrado', 'error'); return false; }
                 const name = appState.orders[idx].clientName;
                 appState.orders.splice(idx, 1);
-                saveState(appState);
-                renderOrders();
-                renderDashboard();
+                saveState(appState); renderOrders(); renderDashboard();
                 showToast(`Pedido de ${name} eliminado`);
                 return true;
+            }
+
+            // Función para cargar pedido en formulario (edición)
+            function cargarPedidoEnFormulario(pedido) {
+                document.querySelector('#viewNewOrder .card__title').innerHTML = '<i class="ph ph-pencil-simple" style="color:var(--accent-primary); font-size:1.3rem;"></i> Editar Pedido';
+                document.querySelector('#orderForm button[type="submit"]').innerHTML = '<i class="ph ph-check-circle"></i> Guardar Cambios';
+
+                document.getElementById('clientName').value = pedido.clientName;
+
+                productList.innerHTML = '';
+                productRowCounter = 0;
+
+                pedido.products.forEach(prod => {
+                    const row = createProductRow();
+                    row.querySelector('.catalog-select').value = prod.catalog;
+                    row.querySelector('.product-input').value = prod.name;
+                    row.querySelector('.price-input').value = prod.price;
+                    productList.appendChild(row);
+                });
+                updateRemoveButtons();
+
+                document.getElementById('initialPayment').value = pedido.initialPayment;
+                editandoPedidoId = pedido.id;
+            }
+
+            // Función para restaurar formulario a modo nuevo
+            function resetFormularioNuevo() {
+                document.querySelector('#viewNewOrder .card__title').innerHTML = '<i class="ph ph-shopping-cart" style="color:var(--accent-primary); font-size:1.3rem;"></i> Nuevo Pedido';
+                document.querySelector('#orderForm button[type="submit"]').innerHTML = '<i class="ph ph-check-circle"></i> Guardar Pedido';
+                resetProductRows();
+                document.getElementById('clientName').value = '';
+                document.getElementById('initialPayment').value = '0';
+                editandoPedidoId = null;
+            }
+
+            // Función para actualizar pedido existente
+            function updateOrder(id, { clientName, products, initialPayment }) {
+                const idx = appState.orders.findIndex(o => o.id === id);
+                if (idx === -1) { showToast('Pedido no encontrado', 'error'); return null; }
+
+                if (!clientName?.trim()) { showToast('Nombre del cliente obligatorio', 'error'); return null; }
+                if (!products?.length) { showToast('Agrega al menos un producto', 'error'); return null; }
+                for (let p of products) {
+                    if (!p.name?.trim()) { showToast('Falta nombre de producto', 'error'); return null; }
+                    if (isNaN(parseFloat(p.price)) || parseFloat(p.price) <= 0) { showToast('Precio inválido', 'error'); return null; }
+                }
+
+                const totalPrice = products.reduce((s, p) => s + parseFloat(p.price), 0);
+                const anticipo = parseFloat(initialPayment) || 0;
+                if (anticipo > totalPrice) { showToast('Anticipo mayor al total', 'error'); return null; }
+
+                const pedido = appState.orders[idx];
+                const abonos = pedido.payments.filter(p => p.type !== 'anticipo');
+                const totalAbonos = abonos.reduce((sum, p) => sum + p.amount, 0);
+                const deuda = totalPrice - anticipo - totalAbonos;
+
+                const nuevoPedido = {
+                    ...pedido,
+                    clientName: clientName.trim(),
+                    products: products.map(p => ({ name: p.name.trim(), catalog: p.catalog, price: parseFloat(p.price) })),
+                    totalPrice,
+                    initialPayment: anticipo,
+                    debt: deuda,
+                    payments: [
+                        ...(anticipo > 0 ? [{ amount: anticipo, date: new Date().toISOString(), type: 'anticipo' }] : []),
+                        ...abonos
+                    ]
+                };
+
+                appState.orders[idx] = nuevoPedido;
+                saveState(appState); renderOrders(); renderDashboard();
+                showToast(`Pedido de ${clientName.trim()} actualizado. Deuda: ${formatCurrency(deuda)}`);
+                return nuevoPedido;
             }
 
             function renderOrders() {
@@ -930,6 +815,7 @@
                             <div class="order-card__actions">
                                 <button class="btn btn--sm btn--outline"><i class="ph ph-money"></i> Abonar</button>
                                 <button class="btn btn--sm btn--whatsapp"><i class="ph ph-whatsapp-logo"></i> WhatsApp</button>
+                                <button class="btn btn--sm btn--edit"><i class="ph ph-pencil-simple"></i></button>
                                 <button class="btn btn--sm btn--danger" style="flex:0.5;"><i class="ph ph-trash"></i></button>
                             </div>
                         </article>`;
@@ -956,6 +842,12 @@
                 const id = card.dataset.orderId;
                 const order = appState.orders.find(o => o.id === id);
                 if (!order) return;
+
+                if (e.target.closest('.btn--edit')) {
+                    cargarPedidoEnFormulario(order);
+                    switchView('viewNewOrder', true);
+                    return;
+                }
                 if (e.target.closest('.btn--outline')) {
                     if (order.debt <= 0) { showToast('Ya está pagado', 'success'); return; }
                     const amt = prompt(`Abono para ${order.clientName}\nDeuda: ${formatCurrency(order.debt)}`, '');
@@ -1039,10 +931,19 @@
                     });
                 });
                 const initialPayment = document.getElementById('initialPayment').value || 0;
-                if (addOrder({ clientName, products, initialPayment })) {
-                    document.getElementById('clientName').value = '';
-                    resetProductRows();
-                    switchView('viewOrdersList', true);
+
+                if (editandoPedidoId) {
+                    const result = updateOrder(editandoPedidoId, { clientName, products, initialPayment });
+                    if (result) {
+                        resetFormularioNuevo();
+                        switchView('viewOrdersList', true);
+                    }
+                } else {
+                    const result = addOrder({ clientName, products, initialPayment });
+                    if (result) {
+                        resetFormularioNuevo();
+                        switchView('viewOrdersList', true);
+                    }
                 }
             });
 
@@ -1065,9 +966,7 @@
                         if (data.orders.length && !confirm(`Reemplazar con ${data.orders.length} pedidos?`)) return;
                         appState.orders = data.orders;
                         appState.currentView = data.currentView || 'viewDashboard';
-                        saveState(appState);
-                        renderOrders();
-                        renderDashboard();
+                        saveState(appState); renderOrders(); renderDashboard();
                         switchView(appState.currentView, false);
                         showToast('Datos importados');
                     } catch (err) { showToast('Archivo inválido', 'error'); }
@@ -1079,9 +978,7 @@
                 if (!appState.orders.length) return showToast('Sin datos', 'error');
                 if (confirm('¿Eliminar todos los pedidos?')) {
                     appState.orders = [];
-                    saveState(appState);
-                    renderOrders();
-                    renderDashboard();
+                    saveState(appState); renderOrders(); renderDashboard();
                     showToast('Datos reiniciados');
                 }
             });
@@ -1112,9 +1009,8 @@
             function getSystemPrompt() {
                 const orders = appState.orders;
                 let dataText = '';
-                if (orders.length === 0) {
-                    dataText = 'Aún no hay pedidos registrados.';
-                } else {
+                if (orders.length === 0) dataText = 'Aún no hay pedidos registrados.';
+                else {
                     dataText = 'Datos actuales de la aplicación:\n';
                     orders.forEach(o => {
                         dataText += `- Cliente: ${o.clientName}. Productos: ${o.products.map(p => p.name + ' (' + p.catalog + ') $' + p.price).join(', ')}. Total: $${o.totalPrice}. Deuda: $${o.debt}. Pagos: ${o.payments.length ? o.payments.map(p => '$' + p.amount).join(', ') : 'ninguno'}.\n`;
@@ -1131,6 +1027,7 @@ Cuando respondas:
 - Ayuda a Lety a entender sus métricas clave: deuda total, porcentaje recaudado, clientes recurrentes, etc.
 - Si no hay datos, anímala a registrar sus pedidos para que puedas ayudarla mejor.
 - Utiliza formato Markdown para estructurar tus respuestas (listas, negritas, etc.) y facilitar la lectura.
+- Si necesitas mostrar datos tabulados, utiliza tablas Markdown (con \`|\` y \`---\`). Las tablas deben tener un encabezado claro.
 
 Actualmente los datos son:\n${dataText}
 
@@ -1168,14 +1065,11 @@ Recuerda siempre terminar tus respuestas con una frase motivadora como "¡Juntos
             function agregarBotonVoz(mensajeDiv) {
                 const existente = mensajeDiv.querySelector('.boton-voz-mensaje');
                 if (existente) existente.remove();
-
                 const botonVoz = document.createElement('button');
                 botonVoz.className = 'boton-voz-mensaje';
                 botonVoz.innerHTML = '<i class="ph ph-speaker-high"></i>';
                 botonVoz.title = 'Escuchar mensaje';
-                botonVoz.addEventListener('click', () => {
-                    leerTexto(mensajeDiv.innerText, botonVoz);
-                });
+                botonVoz.addEventListener('click', () => leerTexto(mensajeDiv.innerText, botonVoz));
                 mensajeDiv.appendChild(botonVoz);
             }
 
@@ -1195,24 +1089,14 @@ Recuerda siempre terminar tus respuestas con una frase motivadora como "¡Juntos
             }
 
             function leerTexto(texto, elementoBoton) {
-                if (!sintesisVoz) {
-                    showToast('Tu navegador no soporta síntesis de voz', 'error');
-                    return;
-                }
+                if (!sintesisVoz) { showToast('Tu navegador no soporta síntesis de voz', 'error'); return; }
                 if (!texto || !texto.trim()) return;
-
-                if (botonVozActivo === elementoBoton && sintesisVoz.speaking) {
-                    sintesisVoz.cancel();
-                    return;
-                }
-
+                if (botonVozActivo === elementoBoton && sintesisVoz.speaking) { sintesisVoz.cancel(); return; }
                 sintesisVoz.cancel();
-
                 const utterance = new SpeechSynthesisUtterance(texto);
                 utterance.lang = 'es-ES';
                 const voz = obtenerVozPorNombre(vozSeleccionada);
                 if (voz) utterance.voice = voz;
-
                 utterance.onstart = () => {
                     botonVozActivo = elementoBoton;
                     elementoBoton.classList.add('reproduciendo');
@@ -1232,7 +1116,6 @@ Recuerda siempre terminar tus respuestas con una frase motivadora como "¡Juntos
                         elementoBoton.innerHTML = '<i class="ph ph-speaker-high"></i>';
                     }
                 };
-
                 sintesisVoz.speak(utterance);
             }
 
@@ -1256,12 +1139,10 @@ Recuerda siempre terminar tus respuestas con una frase motivadora como "¡Juntos
                 });
                 if (vozSeleccionada) select.value = vozSeleccionada;
             }
-
             function guardarVozSeleccionada(nombre) {
                 vozSeleccionada = nombre;
                 localStorage.setItem('letyVaultVoz', nombre);
             }
-
             function obtenerVozPorNombre(nombre) {
                 if (!sintesisVoz || !nombre) return null;
                 const voces = sintesisVoz.getVoices();
@@ -1271,10 +1152,8 @@ Recuerda siempre terminar tus respuestas con una frase motivadora como "¡Juntos
             async function sendMessage() {
                 const message = chatInput.value.trim();
                 if (!message) return;
-
                 mensajeEnviadoPorVoz = ultimoMensajeFuePorVoz;
                 ultimoMensajeFuePorVoz = false;
-
                 chatInput.disabled = true;
                 sendBtn.disabled = true;
                 addChatMessage(message, 'user');
@@ -1297,11 +1176,8 @@ Recuerda siempre terminar tus respuestas con una frase motivadora como "¡Juntos
                 function typeNextWord() {
                     if (wordQueue.length > 0) {
                         const word = wordQueue.shift();
-                        if (word === '\n') {
-                            displayedWords.push('\n');
-                        } else {
-                            displayedWords.push(word);
-                        }
+                        if (word === '\n') displayedWords.push('\n');
+                        else displayedWords.push(word);
                         const displayedText = displayedWords.join(' ').replace(/ \n /g, '\n').replace(/^ | $/g, '');
                         assistantMsg.innerHTML = renderMarkdown(displayedText) + '<span class="typing-dots"></span>';
                         envolverTablas(assistantMsg);
@@ -1327,11 +1203,8 @@ Recuerda siempre terminar tus respuestas con una frase motivadora como "¡Juntos
                 function addWordsToQueue(text) {
                     const parts = text.split(/(\s+)/);
                     for (const part of parts) {
-                        if (part.trim() === '' && part.includes('\n')) {
-                            wordQueue.push('\n');
-                        } else if (part.trim() !== '') {
-                            wordQueue.push(part.trim());
-                        }
+                        if (part.trim() === '' && part.includes('\n')) wordQueue.push('\n');
+                        else if (part.trim() !== '') wordQueue.push(part.trim());
                     }
                 }
 
@@ -1395,21 +1268,15 @@ Recuerda siempre terminar tus respuestas con una frase motivadora como "¡Juntos
 
             function iniciarReconocimientoVoz() {
                 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-                if (!SR) {
-                    if (btnVoiceInput) btnVoiceInput.disabled = true;
-                    return;
-                }
-
+                if (!SR) { if (btnVoiceInput) btnVoiceInput.disabled = true; return; }
                 reconocimientoVoz = new SR();
                 reconocimientoVoz.lang = 'es-ES';
                 reconocimientoVoz.continuous = false;
                 reconocimientoVoz.interimResults = false;
-
                 reconocimientoVoz.onstart = () => {
                     estaGrabando = true;
                     btnVoiceInput.classList.add('grabando');
                 };
-
                 reconocimientoVoz.onresult = (event) => {
                     const textoVoz = event.results[0][0].transcript.trim();
                     if (!textoVoz) return;
@@ -1417,40 +1284,31 @@ Recuerda siempre terminar tus respuestas con una frase motivadora como "¡Juntos
                     ultimoMensajeFuePorVoz = true;
                     sendMessage();
                 };
-
                 reconocimientoVoz.onend = () => {
                     estaGrabando = false;
                     btnVoiceInput.classList.remove('grabando');
                 };
-
                 reconocimientoVoz.onerror = () => {
                     estaGrabando = false;
                     btnVoiceInput.classList.remove('grabando');
                 };
             }
-
             function alternarGrabacion() {
                 if (!reconocimientoVoz) return;
                 try {
-                    if (estaGrabando) {
-                        reconocimientoVoz.stop();
-                    } else {
-                        reconocimientoVoz.start();
-                    }
+                    if (estaGrabando) reconocimientoVoz.stop();
+                    else reconocimientoVoz.start();
                 } catch (e) {
                     estaGrabando = false;
                     btnVoiceInput.classList.remove('grabando');
                 }
             }
-
             btnVoiceInput.addEventListener('click', alternarGrabacion);
 
             if (sintesisVoz) {
                 cargarVoces();
                 sintesisVoz.onvoiceschanged = cargarVoces;
-                document.getElementById('vozSelect').addEventListener('change', (e) => {
-                    guardarVozSeleccionada(e.target.value);
-                });
+                document.getElementById('vozSelect').addEventListener('change', (e) => guardarVozSeleccionada(e.target.value));
             }
 
             iniciarReconocimientoVoz();
